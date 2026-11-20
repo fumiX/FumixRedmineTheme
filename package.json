@@ -18,7 +18,6 @@
   },
   "homepage": "https://github.com/gagnieray/opale",
   "scripts": {
-    "prepare": "husky",
     "build": "grunt",
     "build:theme": "grunt css-theme",
     "build:plugins": "grunt css-plugins",
@@ -34,7 +33,6 @@
     "grunt-contrib-copy": "^1.0.0",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-sass": "^4.1.0",
-    "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "sass": "^1.105.1",
     "stylelint": "^17.16.0",
