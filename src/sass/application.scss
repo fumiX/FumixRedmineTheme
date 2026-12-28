@@ -1,3 +1,7 @@
+// Redmine 6.1 (propshaft): the active theme's application.css replaces the core
+// application.css in the layout, so load the core styles first and override
+// them below (same pattern as Redmine's own alternate/classic themes).
+@import url(/application.css);
 @import "variables";
 @import "functions";
 @import "mixins";
