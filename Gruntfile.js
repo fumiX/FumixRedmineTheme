@@ -78,7 +78,22 @@ module.exports = function (grunt) {
   grunt.loadNpmTasks('grunt-contrib-watch')
   grunt.loadNpmTasks('grunt-contrib-uglify')
 
-  grunt.registerTask('css', ['sass', 'postcss'])
+  // dart-sass (compressed) emits the core import as @import"/application.css";
+  // but Redmine's asset compiler (propshaft CssAssetUrls) only rewrites
+  // url(...) references to the digested core path — the string form would
+  // leave a broken /application.css request in the browser. Restore the
+  // url() form after the sass/postcss run.
+  grunt.registerTask('fix-core-import', function () {
+    var file = 'stylesheets/application.css'
+    var css = grunt.file.read(file)
+    var fixed = css.replace(/@import\s*["']\/application\.css["'];/, '@import url(/application.css);')
+    if (fixed !== css) {
+      grunt.file.write(file, fixed)
+      grunt.log.writeln('fix-core-import: restored url() form of the core @import')
+    }
+  })
+
+  grunt.registerTask('css', ['sass', 'postcss', 'fix-core-import'])
   grunt.registerTask('js', ['uglify'])
 
   grunt.registerTask('default', ['css', 'js'])

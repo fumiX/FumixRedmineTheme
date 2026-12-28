@@ -1,0 +1,207 @@
+//== Redmine 6.1 compat (core stylesheet import)
+// --------------------------------------------------
+// Since Redmine 6.1 (propshaft) the active theme's application.css REPLACES
+// core's application.css in the layout (ApplicationHelper#stylesheet_link_tag).
+// application.scss therefore starts with @import url(/application.css); which
+// the asset compiler rewrites to the digested core stylesheet: core loads
+// first, this partial is imported last.
+//
+// Rules below override core's default palette where the theme has no rule or
+// a less specific one. Palette decisions with Michael, 2026-12-28 (#10595):
+// links and hover/highlight accents fumix orange, default icons in the theme
+// text color, borders and row striping in theme tones. Semantic colors
+// (error/warning/notice/selected) stay core's and are re-stated below the
+// icon overrides so they keep winning.
+
+
+//-- Links
+// Core's `a, a:link, a:visited {color:#169}` beats the theme's plain `a` rule
+// by specificity (:link pseudo-class) — restate with the same selectors so
+// the theme wins by cascade order. Hover: core paints #c61a1a (red).
+a,
+a:link,
+a:visited {
+  color: $orange;
+}
+
+a:hover,
+a:active,
+a:focus {
+  color: darken($orange, 10%);
+}
+
+
+//-- Default SVG icon color
+// Core's base is #343a40, icons inside links (a.icon etc.) #169 with red
+// hover; the theme never had icon colors (PNG icon era).
+svg.icon-svg {
+  stroke: $text-color;
+}
+
+svg.icon-svg-filled {
+  fill: $text-color;
+}
+
+a.icon .icon-svg,
+a.icon-only .icon-svg,
+span.icon-actions .icon-svg {
+  stroke: $text-color;
+  fill: none;
+}
+
+a.icon .icon-svg-filled,
+a.icon-only .icon-svg-filled {
+  stroke: none;
+  fill: $text-color;
+}
+
+a.icon:hover .icon-svg,
+a.icon-only:hover .icon-svg,
+span.icon-actions:hover .icon-svg {
+  stroke: darken($orange, 10%);
+}
+
+a.icon:hover .icon-svg-filled,
+a.icon-only:hover .icon-svg-filled {
+  stroke: none;
+  fill: darken($orange, 10%);
+}
+
+//-- Semantic icon colors, re-stated after the overrides above so they win
+// (equal specificity, later in the file).
+.icon-error svg.icon-svg {
+  stroke: #c61a1a;
+}
+
+.icon-warning svg.icon-svg {
+  stroke: #e4bc4b;
+}
+
+div.flash.error svg.icon-svg,
+#errorExplanation svg.icon-svg {
+  stroke: #880000;
+}
+
+div.flash.notice svg.icon-svg {
+  stroke: #005f00;
+}
+
+div.flash.warning svg.icon-svg,
+.conflict svg.icon-svg {
+  stroke: #a6750c;
+}
+
+
+//-- Project header: core paints a blue gradient via the `background`
+//   shorthand (which sets background-image and thereby covers the theme's
+//   own background-color) — reset with the theme's brand color.
+#header {
+  background: $brand-primary;
+}
+
+
+//-- Main menu position: core 6.1 positions #main-menu absolutely at the
+//   header bottom with left:10px, leaving a strip at the left edge where the
+//   header background shows through — align it to the left edge.
+#main-menu {
+  left: 0;
+}
+
+//-- Sidebar position: core 6.1 lays out #main with flex-direction:row-reverse,
+//   which puts the sidebar on the right; the theme moves it to the left
+//   (DOM order is sidebar first, and its hide animation slides left) —
+//   restore the theme's layout.
+#main {
+  flex-direction: row;
+}
+
+
+//-- Hover/highlight accents core paints #759FCF -> fumix orange
+// The theme styles the "+" button as #main-menu>ul>li>a.new-object
+// (specificity 1,1,3) with a light background — match that specificity so
+// the fumix palette wins by cascade order; a lower-specificity rule loses
+// and leaves the white glyph invisible on the light background.
+#main-menu>ul>li>a.new-object {
+  background-color: $orange;
+  color: #fff;
+}
+
+#main-menu>ul>li>a.new-object:hover,
+#main-menu>ul>li>a.new-object:focus {
+  background-color: darken($orange, 10%);
+  color: #fff;
+}
+
+#main-menu > ul > li > a:hover,
+#main-menu > ul > li > a:focus {
+  background-color: $orange;
+  color: #fff;
+}
+
+#main-menu .menu-children {
+  border-color: #d1d3e0;
+}
+
+#main-menu .menu-children li a:hover {
+  background-color: $orange;
+  color: #fff;
+}
+
+#project-jump .drdn-items > a:hover {
+  background-color: $orange;
+  color: #fff !important;
+}
+
+.tribute-container li.highlight {
+  background-color: $orange;
+  color: #fff;
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active {
+  border-color: $orange;
+  background: $orange;
+}
+
+.tooltip span.tip a {
+  color: $orange !important;
+}
+
+
+//-- Borders and row striping core paints #d0d7de / #f6f7f8 -> theme tones
+// (the theme itself suppresses table cell borders and styles th already).
+table.list,
+.table-list {
+  border-top-color: #d1d3e0;
+  border-bottom-color: #d1d3e0;
+}
+
+#footer {
+  border-top-color: #d1d3e0;
+}
+
+tr.group td {
+  border-bottom-color: #d1d3e0;
+}
+
+table.issue-report tr.total,
+table.issue-report-detailed tr.total,
+table#time-report tbody tr.total {
+  border-top-color: #d1d3e0;
+}
+
+fieldset {
+  border-color: #d1d3e0;
+}
+
+table.list:not(.odd-even) tbody tr:nth-child(even),
+.even,
+#issue-changesets div.changeset:nth-child(even) {
+  background-color: #f6f6f9;
+}
+
+.journals h4.journal-header,
+div#activity h3 {
+  background-color: #f6f6f9;
+}
